@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Pomodoro Timer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>🍅 AI Pomodoro</h1>
+      <div class="session-count">
+        <span id="sessionCount">0</span> pomodoros today
+      </div>
+    </header>
+
+    <!-- Timer Display -->
+    <div class="timer-section">
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div class="timer-label" id="timerLabel">Work Session</div>
+
+      <!-- Timer Controls -->
+      <div class="timer-controls">
+        <button id="startBtn" class="btn btn-primary">Start</button>
+        <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+        <button id="resetBtn" class="btn btn-secondary">Reset</button>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings-section">
+      <h3>Settings</h3>
+      <div class="setting-row">
+        <label for="workDuration">Work (min):</label>
+        <input type="number" id="workDuration" min="1" max="60" value="25">
+      </div>
+      <div class="setting-row">
+        <label for="breakDuration">Break (min):</label>
+        <input type="number" id="breakDuration" min="1" max="30" value="5">
+      </div>
+      <div class="setting-row">
+        <label for="longBreakDuration">Long break (min):</label>
+        <input type="number" id="longBreakDuration" min="1" max="60" value="15">
+      </div>
+    </div>
+
+    <!-- AI Task Breakdown -->
+    <div class="ai-section">
+      <h3>✨ AI Task Breakdown</h3>
+      <textarea
+        id="taskInput"
+        placeholder="Paste your task here and let AI break it down into pomodoros..."
+        rows="3"
+      ></textarea>
+      <div class="ai-controls">
+        <input
+          type="text"
+          id="apiKeyInput"
+          placeholder="Anthropic API Key (saved locally)"
+          class="api-key-input"
+        >
+        <button id="breakdownBtn" class="btn btn-ai">Break Down Task</button>
+      </div>
+      <div id="aiResult" class="ai-result"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
